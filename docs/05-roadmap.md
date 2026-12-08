@@ -45,7 +45,7 @@ The pipeline reads the downloaded Q&A files (FAQs and Πρακτική Άσκη�
 **Done when:** the KM leader can log in to both accounts and the index lists at least the Q&A files.
 
 ### 3. Thin slice live
-- The workflow `ci/publish.yml` is moved to `.github/workflows/`.
+- The workflow `.github/workflows/publish.yml` gets its hourly schedule (today it runs only on the "Run workflow" button).
 - GitHub Pages is turned on for the repository.
 - The robot runs hourly and on a button, reads the index from Drive, publishes the website and commits `data/`.
 

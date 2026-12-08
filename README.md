@@ -32,7 +32,7 @@ km_knowledge_base/
   data/                clean copy of the data, written by the robot (history and backup)
   index.sample.csv     a local stand-in for the index sheet's "Αρχεία" tab, used while developing
   departments.sample.csv  a local stand-in for its "Τμήματα" tab
-  ci/                  the robot's workflow file, ready to be moved to .github/workflows/
+  .github/workflows/   the robot's workflow (publish.yml). For now it runs only on the "Run workflow" button
   pyproject.toml       Python dependencies (managed with uv), pinned in uv.lock
 ```
 

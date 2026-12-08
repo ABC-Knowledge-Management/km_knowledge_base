@@ -114,7 +114,7 @@ km_knowledge_base/
   site/                Starlight project: astro.config.mjs, package.json
     src/content/docs/  GENERATED. Never edit by hand
   data/                clean JSON, one file per sheet, committed by the robot
-  ci/publish.yml       the robot's steps (to be moved to .github/workflows/)
+  .github/workflows/publish.yml   the robot's steps (for now only on the "Run workflow" button)
 ```
 
 ## 8. The robot's schedule
