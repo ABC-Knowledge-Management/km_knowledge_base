@@ -6,7 +6,7 @@ The Knowledge Management (KM) team of ABC keeps its material in Google Sheets on
 - **Everyone in the organization** reads the website: one search box, one page per topic, everything about a department in one place.
 - **A robot** (GitHub Actions) copies the sheets every hour, checks them and rebuilds the website.
 
-> **Status:** early development. The design is agreed. The first working slice (Q&A sheets to website, on one computer) is being built. See the [roadmap](docs/05-roadmap.md).
+> **Status:** early development. The design is agreed. The first working slice runs on one computer: one Drive file (Π.Σ. ΔΕΤ) to a searchable website. See the [roadmap](docs/05-roadmap.md).
 
 ## Read in this order
 
@@ -30,22 +30,27 @@ km_knowledge_base/
   pipeline/            Python: fetch the sheets, convert, check, write the pages
   site/                the website (Astro Starlight). Its pages are generated, never edited by hand
   data/                clean copy of the data, written by the robot (history and backup)
-  index.sample.csv     a local stand-in for the index sheet, used while developing
+  index.sample.csv     a local stand-in for the index sheet's "Αρχεία" tab, used while developing
+  departments.sample.csv  a local stand-in for its "Τμήματα" tab
   ci/                  the robot's workflow file, ready to be moved to .github/workflows/
+  pyproject.toml       Python dependencies (managed with uv), pinned in uv.lock
 ```
+
+Not in git: `downloads/` (the downloaded sheets), `site/src/content/docs/` and `site/src/generated/` (generated on every run).
 
 ## Quick start (developers)
 
-Requires Python 3.11+ and Node.js 20+.
+Requires [uv](https://docs.astral.sh/uv/) and Node.js 22+.
 
 ```
-python -m venv .venv
-.venv\Scripts\activate            (Windows)   or   source .venv/bin/activate
-pip install -r pipeline/requirements.txt
-python -m pipeline --index index.sample.csv
+uv sync                           installs Python and the dependencies into .venv
+uv run python -m pipeline         downloads the files in index.sample.csv and writes the pages
+uv run pytest                     runs the automatic tests
 cd site
 npm install
 npm run dev                       opens the website on http://localhost:4321
 ```
+
+`npm run build` makes the final website in `site/dist/`. Search only works there: run `npm run preview` to open it.
 
 Details, and what to do when something fails, are in the [maintainer guide](docs/maintainer-guide.md).

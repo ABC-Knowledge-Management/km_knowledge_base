@@ -34,6 +34,8 @@ The pipeline reads the downloaded Q&A files (FAQs and Πρακτική Άσκη�
 
 **Done when:** `python -m pipeline` and `npm run build` produce a website where FAQs ΔΕΤ can be found by searching for a question.
 
+**Progress (2026-12-08):** the pipeline downloads Π.Σ. ΔΕΤ from Drive (no API), converts its Q&A and table tabs, lists problems on the status page, and Starlight builds a searchable website. Remaining: add the FAQ files to the index.
+
 ### 2. Organization accounts and the index sheet
 - One Google account owned by the organization (for example `abc.km@gmail.com`) owns the "Materials Knowledge Management" folder, or at least has edit access to it.
 - One GitHub organization (free) owns the repository. The founding developers and the KM leader are owners.

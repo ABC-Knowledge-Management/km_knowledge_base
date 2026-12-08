@@ -41,6 +41,8 @@ The robot downloads each file **as .xlsx** because:
 
 **How the robot knows which files exist: the index sheet.** One Google Sheet, at a fixed address written once in the robot's settings, lists every file to publish (see [03 · Templates](03-templates.md#the-index-sheet)). The KM team pastes a file's normal link; the robot takes the ID from it. Setting "Δημοσίευση" to ΟΧΙ hides a file without deleting it.
 
+**Uploaded Excel files** (a `.xlsx` put in Drive and not converted; its link contains `rtpof=true`) are downloaded from another address, `https://drive.google.com/uc?export=download&id=<FILE_ID>`. The robot tries both addresses and checks that what it got is really an .xlsx file (a file that is not shared returns a Google sign-in page instead).
+
 **Word and PDF files** are not converted. The website shows them as links that open them in Drive.
 
 **If the content must become private later**, the robot can log in as a free Google "service account" that the folder is shared with. Only the fetch step changes.

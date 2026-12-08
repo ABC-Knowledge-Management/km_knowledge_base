@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Downloaded spreadsheets (the robot's raw input, re-downloaded on every run)
+downloads/
+
+# Website
+site/node_modules/
+site/dist/
+site/.astro/
+
+# Generated pages: rebuilt from the sheets on every run, never edited by hand
+site/src/content/docs/
+site/src/generated/
+
+uv.lock
+

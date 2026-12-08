@@ -1,0 +1,78 @@
+# The robot: fetch the sheets, check them, build the website, publish it on GitHub Pages.
+# Not active yet. To turn it on (roadmap step 3):
+#   1. move this file to .github/workflows/publish.yml
+#   2. Settings → Pages → Source: "GitHub Actions"
+#   3. optional: Settings → Secrets and variables → Actions → Variables → INDEX_URL
+#      = the link of the Google Sheet "Κατάλογος". Without it, index.sample.csv is used.
+name: Publish
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # every hour
+  workflow_dispatch:        # the "Run workflow" button
+  push:
+    branches: [main]
+
+permissions:
+  contents: write   # to commit data/
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: astral-sh/setup-uv@v6
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Tests
+        run: uv run pytest -q
+
+      - name: Fetch the sheets, check them, write the pages
+        run: uv run python -m pipeline --index "${INDEX_URL:-index.sample.csv}"
+        env:
+          INDEX_URL: ${{ vars.INDEX_URL }}
+
+      - name: Build the website
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+          BASE_PATH: /${{ github.event.repository.name }}
+
+      - name: Keep a copy of the clean data
+        run: |
+          git config user.name "km-robot"
+          git config user.email "km-robot@users.noreply.github.com"
+          git add data/
+          if ! git diff --cached --quiet; then
+            git commit -m "Ενημέρωση δεδομένων"
+            git push   # pushes made by the robot do not start the workflow again
+          fi
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
